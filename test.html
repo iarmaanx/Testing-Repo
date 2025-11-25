@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testing Repo</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Animation Config (for fade + slide) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(40px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+          },
+          animation: {
+            fadeIn: 'fadeIn 1s ease-out forwards',
+            slideUp: 'slideUp 0.8s ease-out forwards',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="bg-white shadow-xl rounded-2xl p-10 max-w-xl text-center animate-fadeIn">
+
+    <h1 class="text-4xl font-bold text-blue-600 mb-4 animate-slideUp">
+      Hello from Test Repo 👋
+    </h1>
+
+    <p class="text-gray-700 text-lg animate-slideUp" style="animation-delay: .2s">
+      This is a simple <span class="font-medium">test.html</span> file with Tailwind animations.
+    </p>
+
+    <button 
+      class="mt-6 px-6 py-2 bg-blue-600 text-white rounded-xl shadow 
+             hover:bg-blue-700 hover:scale-105 hover:shadow-2xl 
+             transition-all duration-300 animate-slideUp" 
+      style="animation-delay: .4s">
+      Test Button
+    </button>
+
+  </div>
+
+</body>
+</html>
